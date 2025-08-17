@@ -1,0 +1,44 @@
+# Q. Full form of YML ?
+# --> ain't Markup language
+
+
+# Q. Why there is need of YML file?
+# --> We see inside the application.properties file we need to write the same thing multiple times.
+# --> Such as
+# spring.data.mongodb.host=localhost
+# spring.data.mongodb.port=27017
+
+# Here we see in the above example that we need to write upto a specific line multiple times so why we need to write like this, if we can write only upto a specific part & add all the properties one by one then it will be better. Such that we use YML file.
+
+spring:
+  application:
+    name: Journal App
+  data:
+    mongodb:
+      uri: mongodb+srv://kingKaiser:PTkJsAXgg8Hg9Oda@cluster0.zaaeb.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      database: journalDb
+      auto-index-creation: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: soumadeepcore2@gmail.com
+    password: zvof htmn yuor lism
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+server:
+  servlet:
+    context-path: /journalApp
+
+weather:
+  api:
+    key: b724587cea7c180932ab609b6a2c3c26
+
+#    We can also write like this (i.e. weather-api-key: b724587cea7c180932ab609b6a2c3c26)
+
+secret-key: TaK+HaV^uvCHEFsEVfypW#7g9^k*Z8$V;

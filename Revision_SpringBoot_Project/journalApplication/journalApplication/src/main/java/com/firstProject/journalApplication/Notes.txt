@@ -1,0 +1,159 @@
+Q. What is Spring Boot ? Why it is introduced ?
+
+--> Basically Spring Boot is a framework in Java which is used to build applications using the Java language.
+--> The core Spring Framework already reduces the boilerplate code & also provides many helpful features for Java applications but Spring Boot takes 1 step forward by specifically reducing the manual configurations & setup of a Spring Application.
+
+Q. What is Application context?
+
+--> Basically it is a method to achieve IOC container.
+
+Q. What is IOC container ?
+
+--> The full form of IOC is “Inversion of Control” that means previously when we want to make any object of any class inside the java then we do it with the help of “new keyword in Java” i.e. Car obj = new Car();
+
+--> But now we are not creating any object by ourselves manually with the help of new keyword, now we are asking the spring to make an object of that class for me.
+--> Therefore, here we are doing object externalization.
+
+---> The IOC container contains all the classes created inside our spring application. But the IOC container will not store all the classes. It will only store some special classes.
+
+i.e. Whenever @Componet annotation is found before a class then it will store these classes inside the IOC container.
+
+Q. What are Beans in Spring Boot?
+
+--> Objects are called as Beans.
+
+--> Whenever @Component annotation is written before a class then an object of that particular class is created automatically & registered inside the IOC container such that we can re-use that Object later whenever required.
+
+Q. What is SpringBootApplication Annotation does ?
+
+--> @SpringBootApplication annotation is written only before the main class of the entire spring boot project because “main class is the entry point”.
+
+This annotation performs 3 tasks:
+1.	@Configuration
+2.	@EnableAutoConfiguration (Automatically configures everything)
+3.	@Component Scan (IOC container scans for the classes having @Component annotation)
+
+Q. What is Maven ?
+
+--> Basically it helps in making build files (i.e. Jar or war files) and managing all the dependencies inside the “POM.xml” file.
+
+--> We can go to “maven repository” website and copy the dependencies and paste it inside the “POM.xml” file as per our requirement.
+
+Full form of Jar = Java Archived
+& Full form of War = Web Application Archived
+
+Q. How to run any Jar file ?
+
+--> java -jar projectName.jar
+
+Note: We can share the Jar file with anyone & they can run it simply by entering the above command.
+
+
+Q. What is REST API?
+
+--> Full form of REST API is = Representational state transfer application programming interfaces.
+--> It is nothing but (HTTP Verb + URL)
+
+-->There are 4 types of HTTP verbs: GET, POST, PUT, DELETE
+
+1.	GET  just want to see the data then we use GET mapping.
+
+2.	POST  We want to create some data and send it to the server then we use POST mapping.
+
+3.	PUT  If we want to modify some data then we use PUT mapping.
+
+4.	DELETE  if we want to delete some specific data then we use DELETE mapping.
+
+
+MONGO-DB basics
+1.	For running queries we have to write a command inside the powershell  mongosh
+
+2.	To display all dbs = show dbs
+
+3.	To use a db we use a command = use db_name;  if exist then ok. If not exist then it will create that particular db and switch to that particular database.
+Here collections means tables.
+
+4.	To display all collections  show collections
+
+5.	Now to insert some data inside the collection  db.collection_name.insertOne({  “key” : “Value”, “key” : ”value”,…… })
+Where db = current database
+collection_name = ( if exist then it will insert the data or else if not exist then it will create the collection
+insertOne({ })  passing the values in the form of “key-value” pair
+
+6.	To display all data  db.collection_name.find() or db.collection_name.find().pretty()
+
+7.	To find a specific data by id or name or something we apply filter inside find({filter})  db.collection_name.find({name:”Ram”})
+
+8.	To delete a specific data  db.collection_name.deleteOne({filter})
+
+
+ Q. What is HTTP Status Codes?
+
+--> Basically it is a 3 digit numeric code returned by a web server as a part of the response to an HTTP request made by a client.
+
+--> These status codes used to convey some information about the result or the status of the operation.
+
+--> Here when we are deleting, modifying the data then we are getting 200 as a response code always which is wrong technically. Therefore, we customize the status codes.
+
+--> The “ResponseEntity class” is a part of the spring framework which is commonly used in spring boot applications to customize the HTTP request.
+
+--> It is a generic type of class (i.e. ResponseEntity<Type>) & it expects 2 values as a parameter (i.e. 1st = ObjectReference & 2nd = Http status code)
+
+--> If we put ResponseEntity<?>  this question mark represents “wild card” that means now it is not necessary you have to give a className. But now you can return some object of another class also.
+
+--> Common HTTP codes are:
+1. 200 --> Successful (i.e. OK)
+2. 201 --> Created (i.e. A data has been successfully added)
+2. 400 --> Bad request
+3. 401 --> Unauthorized
+4. 404 --> Not found
+5. 403 --> forbiddenJournalEntry
+6. 502 --> Bad gateway
+
+
+Q. What is LOMBOK ?
+--> Basically Lombok is a popular library in java which is used in spring boot application for generating getters & setters automatically. It helps in reducing boilerplate code that a developer have to write manually such as getters, setters and more.
+
+--> At the time of compilation Lombok will write the getters, setters for you based on annotation you add to your java class.
+--> Annotations are  @Getter, @Setter
+@Data  This annotation is equivalent to getter, setter, equals etc.
+
+
+Q. What is PlatformTransactionManager?
+
+--> So Basically PlatformTransactionManager is an interface in Java that is having some pre-defined methods (i.e. It's like a universal remote with basic transaction buttons: start, commit, rollback ) & it tells the SpringBoot how to handle the transactions.
+
+--> Actual classes like MongoTransactionManager or JpaTransactionManager implement it and do the real work for each different database.
+
+--> (1. MongoTransactionManager is used for MongoDb database & it handles Transactions for MongoDb database.)
+--> (2. DataSourceTransactionManager is used for SQL databases like MySQL, etc.)
+
+Q. What is MongoDatabaseFactory?
+
+--> Basically it is an interface in Java & it defines how to get a connection to MongoDB.
+--> Just Like in our case, our Journal app “calls” MongoDB — and once connected, it can: Read data, Write data, Start transactions, etc.
+
+
+Q. What is Spring Security?
+
+ Basically it is a powerful and highly customizable security framework that is often used in spring boot application to handle “Authentication and Authorization”.
+
+Authentication  The process of verifying a user’s identity (e.g. username and password)
+
+Authorization  The process of granting or denying access to specific resources or actions based on a user’s role and permissions.
+
+Once the dependency is added, spring boot autoconfiguration feature will automatically apply security to the application.
+
+ By default, Spring security uses HTTP Authentication.
+
+The client sends an authorization header (Authorization: Basic<encoded-string>). The Server decodes the string, extracts the username and password, and verify them. If they are correct then access is granted or an unauthorized response with status code 401 is sent back.
+
+Ex. We are not going to send username like this = localhost:8080/journal/Ram. Now we will send the username in an encoded form.
+
+Encoding  Credentials are combined into a String like “username:password” which is then encoded using Base64.
+
+By default, all the endpoints will be secured. Spring security will generate a default password that is printed on the console logs on startup & default username is “user”
+
+
+
+

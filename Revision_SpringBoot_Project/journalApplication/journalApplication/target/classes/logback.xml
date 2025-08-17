@@ -1,0 +1,47 @@
+<configuration>
+
+    <appender name="myConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder>
+            <pattern>
+                %d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+
+    </appender>
+
+    <appender name="myFileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+<!--        myFileAppender is just the name of the Appender & it uses RollingFileAppender class -->
+
+        <file>
+            journalApp.log
+<!--            log will be printed on this file-->
+        </file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <fileNamePattern>journalApp-%d{yy-MM-dd_HH-mm}.%i.log</fileNamePattern>
+<!--            How the name of the file appears is determined by the above statement -->
+            <maxFileSize>100MB</maxFileSize>
+<!--            After the file size reaches 100MB another log file will be created-->
+            <maxHistory>3</maxHistory>
+<!-- max History means keep only the last 10 log files & delete the oldest ones-->
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>
+                %d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+
+    </appender>
+
+<!--    Implement the Appender-->
+    <root level="INFO">
+<!--        We will create the log file on the root folder & the level will be up to INFO. This means we will print logs up-to the INFO level-->
+        <appender-ref ref="myConsoleAppender"/>
+        <appender-ref ref="myFileAppender"/>
+
+    </root>
+
+</configuration>
